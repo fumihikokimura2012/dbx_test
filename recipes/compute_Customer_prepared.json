@@ -53,7 +53,7 @@
     "main": {
       "items": [
         {
-          "ref": "Customer",
+          "ref": "Customer_copy",
           "deps": []
         }
       ]
