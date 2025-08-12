@@ -1,6 +1,56 @@
 {
   "columnsSelection": {
-    "mode": "ALL"
+    "mode": "ALL",
+    "list": [
+      {
+        "d": true,
+        "name": "顧客ID"
+      },
+      {
+        "d": true,
+        "name": "誕生日"
+      },
+      {
+        "d": true,
+        "name": "誕生日_parsed"
+      },
+      {
+        "d": true,
+        "name": "年齢"
+      },
+      {
+        "d": true,
+        "name": "初回購入金額"
+      },
+      {
+        "d": true,
+        "name": "性別"
+      },
+      {
+        "d": true,
+        "name": "IP"
+      },
+      {
+        "d": true,
+        "name": "IP_geopoint"
+      },
+      {
+        "d": true,
+        "name": "IP_country"
+      },
+      {
+        "d": true,
+        "name": "ページ閲覧数"
+      },
+      {
+        "d": true,
+        "name": "キャンペーン"
+      },
+      {
+        "d": true,
+        "name": "売上"
+      }
+    ]
   },
   "explorationSampling": {
     "_refreshTrigger": 0,
@@ -30,8 +80,85 @@
   "explorationFilters": [],
   "columnOrder": [],
   "columnUseScientificNotationByName": {},
-  "exploreUIParams": {},
-  "steps": [],
+  "origin": "PREPARE_RECIPE",
+  "exploreUIParams": {
+    "autoRefresh": true
+  },
+  "steps": [
+    {
+      "preview": false,
+      "metaType": "PROCESSOR",
+      "disabled": false,
+      "type": "DateParser",
+      "params": {
+        "outCol": "誕生日_parsed",
+        "formats": [
+          "MM/dd/yyyy"
+        ],
+        "columns": [
+          "誕生日"
+        ],
+        "timezone_id": "UTC",
+        "appliesTo": "SINGLE_COLUMN",
+        "lang": "en_US",
+        "outType": {
+          "name": "out",
+          "type": "date"
+        }
+      },
+      "alwaysShowComment": false
+    },
+    {
+      "preview": false,
+      "metaType": "PROCESSOR",
+      "disabled": false,
+      "type": "DateDifference",
+      "params": {
+        "output": "年齢",
+        "outputUnit": "YEARS",
+        "input1": "誕生日_parsed",
+        "compareTo": "NOW",
+        "reverse": false
+      },
+      "alwaysShowComment": false
+    },
+    {
+      "preview": false,
+      "metaType": "PROCESSOR",
+      "disabled": false,
+      "type": "GeoIPResolver",
+      "params": {
+        "inCol": "IP",
+        "extract_country": true,
+        "extract_countrycode3": false,
+        "extract_city": false,
+        "extract_latlng": false,
+        "extract_countrycode": false,
+        "extract_postalcode": false,
+        "extract_timezone": false,
+        "outColPrefix": "IP_",
+        "extract_continentcode": false,
+        "extract_region": false,
+        "extract_geopoint": true
+      },
+      "alwaysShowComment": false
+    },
+    {
+      "preview": true,
+      "metaType": "PROCESSOR",
+      "disabled": false,
+      "type": "StringTransformer",
+      "params": {
+        "mode": "TO_LOWER",
+        "columns": [
+          "IP_country"
+        ],
+        "appliesTo": "SINGLE_COLUMN",
+        "truncate_limit": 0
+      },
+      "alwaysShowComment": false
+    }
+  ],
   "maxProcessedMemTableBytes": -1,
   "previewMode": "ALL_ROWS",
   "vizSampling": {
@@ -58,7 +185,26 @@
     "autoRefreshSample": false
   },
   "analysisColumnData": {},
-  "columnWidthsByName": {},
+  "columnWidthsByName": {
+    "年齢": 100,
+    "IP_region_code": 120,
+    "IP_country": 120,
+    "IP": 120,
+    "顧客ID": 100,
+    "IP_country_code": 128,
+    "ページ閲覧数": 100,
+    "誕生日": 100,
+    "キャンペーン": 100,
+    "since_誕生日_parsed_days": 173,
+    "誕生日_parsed": 183,
+    "IP_city": 169,
+    "初回購入金額": 134,
+    "IP_geopoint": 190,
+    "売上": 100,
+    "性別": 100,
+    "IP_region": 183,
+    "IP_region_hierarchy": 197
+  },
   "sorting": [],
   "globalSearchQuery": "",
   "coloring": {
