@@ -70,8 +70,6 @@
       {"name":"初回購入金額","type":"double"},
       {"name":"性別","type":"string","maxLength":65500},
       {"name":"IP","type":"string","maxLength":65500},
-      {"name":"IP_geopoint","type":"string","maxLength":65500},
-      {"name":"IP_country","type":"string","maxLength":65500},
       {"name":"ページ閲覧数","type":"bigint"},
       {"name":"キャンペーン","type":"boolean"},
       {"name":"売上","type":"bigint"}
