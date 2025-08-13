@@ -3,14 +3,14 @@
   "centileSplits": [
     {
       "outputIndex": 0,
-      "share": 50.0
+      "share": 50
     }
   ],
-  "defaultOutputIndex": 1,
   "preFilter": {
     "distinct": false,
     "enabled": false
   },
+  "defaultOutputIndex": 1,
   "seed": 1337,
   "randomColumns": [],
   "centileOrders": [],
@@ -18,22 +18,24 @@
   "randomSplits": [
     {
       "outputIndex": 0,
-      "share": 50.0
+      "share": 50
     }
   ],
   "randomColumnsSplits": [
     {
       "outputIndex": 0,
-      "share": 50.0
+      "share": 50
     }
   ],
   "computedColumns": [],
   "writeComputedColumnsInOutput": false,
+  "mode": "FILTERS",
   "centileTDigest": false,
   "valueSplits": [
     {
       "outputIndex": 0,
-      "caseSensitive": false
+      "caseSensitive": false,
+      "value": ""
     }
   ],
   "rangeSplits": [
@@ -91,7 +93,88 @@
       "filter": {
         "uiData": {
           "mode": "\u0026\u0026",
-          "conditions": []
+          "$latestOperator": "\u0026\u0026",
+          "$filterOptions": "rules",
+          "conditions": [
+            {
+              "input": "売上",
+              "col": "誕生日",
+              "$showList": false,
+              "num": 0,
+              "items": [],
+              "operator": "not empty string"
+            }
+          ]
+        },
+        "$status": {
+          "schema": {
+            "columns": [
+              {
+                "name": "顧客ID",
+                "type": "string",
+                "maxLength": 65500
+              },
+              {
+                "name": "誕生日",
+                "type": "string",
+                "maxLength": 65500
+              },
+              {
+                "name": "誕生日_parsed",
+                "type": "date"
+              },
+              {
+                "name": "年齢",
+                "type": "bigint"
+              },
+              {
+                "name": "初回購入金額",
+                "type": "double"
+              },
+              {
+                "name": "性別",
+                "type": "string",
+                "maxLength": 65500
+              },
+              {
+                "name": "IP",
+                "type": "string",
+                "maxLength": 65500
+              },
+              {
+                "name": "IP_geopoint",
+                "type": "string",
+                "maxLength": 65500
+              },
+              {
+                "name": "IP_country",
+                "type": "string",
+                "maxLength": 65500
+              },
+              {
+                "name": "ページ閲覧数",
+                "type": "bigint"
+              },
+              {
+                "name": "キャンペーン",
+                "type": "boolean"
+              },
+              {
+                "name": "売上",
+                "type": "bigint"
+              },
+              {
+                "name": "国",
+                "type": "string",
+                "maxLength": 65500
+              },
+              {
+                "name": "1人あたりGDP",
+                "type": "string",
+                "maxLength": 65500
+              }
+            ]
+          }
         },
         "distinct": false,
         "enabled": true
