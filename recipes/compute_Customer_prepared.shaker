@@ -32,14 +32,6 @@
       },
       {
         "d": true,
-        "name": "IP_geopoint"
-      },
-      {
-        "d": true,
-        "name": "IP_country"
-      },
-      {
-        "d": true,
         "name": "ページ閲覧数"
       },
       {
@@ -119,42 +111,6 @@
         "input1": "誕生日_parsed",
         "compareTo": "NOW",
         "reverse": false
-      },
-      "alwaysShowComment": false
-    },
-    {
-      "preview": false,
-      "metaType": "PROCESSOR",
-      "disabled": false,
-      "type": "GeoIPResolver",
-      "params": {
-        "inCol": "IP",
-        "extract_country": true,
-        "extract_countrycode3": false,
-        "extract_city": false,
-        "extract_latlng": false,
-        "extract_countrycode": false,
-        "extract_postalcode": false,
-        "extract_timezone": false,
-        "outColPrefix": "IP_",
-        "extract_continentcode": false,
-        "extract_region": false,
-        "extract_geopoint": true
-      },
-      "alwaysShowComment": false
-    },
-    {
-      "preview": true,
-      "metaType": "PROCESSOR",
-      "disabled": false,
-      "type": "StringTransformer",
-      "params": {
-        "mode": "TO_LOWER",
-        "columns": [
-          "IP_country"
-        ],
-        "appliesTo": "SINGLE_COLUMN",
-        "truncate_limit": 0
       },
       "alwaysShowComment": false
     }
