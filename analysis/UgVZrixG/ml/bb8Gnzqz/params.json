@@ -619,7 +619,7 @@
         }
       },
       "allow_sparse_matrices": true,
-      "enabled": true
+      "enabled": false
     },
     "random_forest_classification": {
       "n_estimators": {
@@ -1700,7 +1700,7 @@
       "subsample_freq": 1,
       "use_bagging": false,
       "allow_sparse_matrices": true,
-      "enabled": false
+      "enabled": true
     },
     "lightgbm_classification": {
       "boosting_type": {
