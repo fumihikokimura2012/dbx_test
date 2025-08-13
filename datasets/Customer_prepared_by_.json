@@ -64,6 +64,8 @@
   "schema": {
     "columns": [
       {"name":"性別","type":"string","maxLength":65500},
+      {"name":"ページ閲覧数_sum","type":"bigint"},
+      {"name":"売上_sum","type":"bigint"},
       {"name":"count","type":"bigint"}
     ],
     "userModified": true
