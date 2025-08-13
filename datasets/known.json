@@ -62,7 +62,22 @@
     "numPartitions": -1
   },
   "schema": {
-    "columns": [],
+    "columns": [
+      {"name":"顧客ID","type":"string","maxLength":65500},
+      {"name":"誕生日","type":"string","maxLength":65500},
+      {"name":"誕生日_parsed","type":"date"},
+      {"name":"年齢","type":"bigint"},
+      {"name":"初回購入金額","type":"double"},
+      {"name":"性別","type":"string","maxLength":65500},
+      {"name":"IP","type":"string","maxLength":65500},
+      {"name":"IP_geopoint","type":"string","maxLength":65500},
+      {"name":"IP_country","type":"string","maxLength":65500},
+      {"name":"ページ閲覧数","type":"bigint"},
+      {"name":"キャンペーン","type":"boolean"},
+      {"name":"売上","type":"bigint"},
+      {"name":"国","type":"string","maxLength":65500},
+      {"name":"1人あたりGDP","type":"string","maxLength":65500}
+    ],
     "userModified": true
   },
   "typeSystemVersion": "V2",
